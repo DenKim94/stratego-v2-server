@@ -4,8 +4,6 @@ Gilt für den Agenten, der **ausschließlich die Backend-Seite (`server/`)** bea
 ## StrategoWeb-V2 (Server)
 Repository: https://github.com/DenKim94/stratego-v2-server.git
 
-### Rolle
-
 ## Anforderungen
 Verbindlich ist der Wortlaut in `/PRJ_StrategoWeb_V2/AGENTS.md`. Die Tabelle nennt den Anteil des Servers je Anforderung.
 
@@ -56,6 +54,7 @@ Verbindlich ist der Wortlaut in `/PRJ_StrategoWeb_V2/AGENTS.md`. Die Tabelle nen
 | FA-49 | Fehlercodes ohne interne Details; Startkennung zum Erkennen eines Neustarts senden |
 | FA-50 | Abgelaufene Sitzungen und beendete Partien regelmäßig löschen |
 | FA-53 | Fehlercodes statt Texte senden, die deutschen Texte liegen im Client |
+| FA-55 | Gleichzeitige Partien begrenzen (Default 100, per Umgebungsvariable), darüber mit Fehlercode ablehnen |
 
 ## Meilensteine
 Ein Meilenstein ist abgeschlossen, wenn die Abnahme erfüllt ist, alle Tests bestehen und der Handoff aktualisiert ist. Der Status steht im Handoff.
@@ -86,8 +85,8 @@ Ein Meilenstein ist abgeschlossen, wenn die Abnahme erfüllt ist, alle Tests bes
 
 ### S5 Sitzungen und Gegnersuche
 - **Ergebnis:** Sitzung anlegen und beenden, Gegner finden, Warteraum
-- **Anforderungen:** FA-01, FA-02, FA-03, FA-04, FA-06, FA-07, FA-08, FA-09, FA-10, FA-11, FA-12
-- **Abnahme:** Zwei Testclients finden sich; mehrere Paare laufen gleichzeitig ohne gegenseitigen Einfluss
+- **Anforderungen:** FA-01, FA-02, FA-03, FA-04, FA-06, FA-07, FA-08, FA-09, FA-10, FA-11, FA-12, FA-55
+- **Abnahme:** Zwei Testclients finden sich; mehrere Paare laufen gleichzeitig ohne gegenseitigen Einfluss; bei erreichter Grenze wird keine weitere Partie angelegt
 - **Voraussetzung:** S2
 
 ### S6 Partie in Echtzeit
@@ -103,15 +102,7 @@ Ein Meilenstein ist abgeschlossen, wenn die Abnahme erfüllt ist, alle Tests bes
 - **Voraussetzung:** S6
 
 ### S8 Deployment
-- **Ergebnis:** Compose-Eintrag und nginx-Konfiguration mit WebSocket-Headern, Betrieb auf dem Raspberry Pi
+- **Ergebnis:** Compose-Eintrag mit Speichergrenze (`mem_limit: 256m`, Node mit `--max-old-space-size=160`), nginx-Konfiguration mit WebSocket-Headern, Betrieb auf dem Raspberry Pi
 - **Anforderungen:** Grundlage, keine eigene Anforderung
-- **Abnahme:** Partie über die öffentliche Adresse spielbar; Verbindung bleibt länger als 2 Minuten ohne Spielaktion bestehen
+- **Abnahme:** Partie über die öffentliche Adresse spielbar; Verbindung bleibt länger als 2 Minuten ohne Spielaktion bestehen; `docker stats` zeigt die Grenze von 256 MiB; der Speicherbedarf bei 100 Partien ist auf dem Raspberry Pi gemessen und liegt darunter
 - **Voraussetzung:** S7
-
-## Architektur
-
-## Techstack
-
-## Regeln
-
-## Hinweise
