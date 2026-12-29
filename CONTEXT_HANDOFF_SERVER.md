@@ -2,7 +2,7 @@
 
 > Übergabedokument für den Server-Agenten.
 > Spezifische Regeln und Anforderungen: `AGENTS_SERVER.md`. Gesamtspezifikation: `/PRJ_StrategoWeb_V2/AGENTS.md`.
-> Stand: 21.12.2026
+> Stand: 29.12.2026
 ---
 
 ## 1. Kontext und Techstack
@@ -17,7 +17,8 @@ Siehe Abschnitte "Architektur" und "Techstack" in `/PRJ_StrategoWeb_V2/AGENTS.md
 Geplanter Stand, verbindlich wird er mit S2:
 - Anmeldung per HTTP, danach läuft alles über Socket.IO. Der Client weist sich mit dem Zugriffstoken aus.
 - Der Server sendet je Spieler die vollständige Sicht mit Versionsnummer, der Client sendet nur Absichten.
-- Fehler werden als Codes übertragen, die deutschen Texte liegen im Client.
+- Fehler werden als Codes übertragen, die Texte für Deutsch und Englisch liegen im Client. Auch Spielende-Gründe und der letzte Zug werden als Codes bzw. strukturierte Daten gesendet, nicht als fertiger Text.
+- Die Sprachauswahl (FA-53) ist reiner Oberflächenzustand im Client. Sie wird nicht übertragen, der Vertrag enthält dafür kein Feld.
 - Der Server erzeugt bei jedem Start eine neue Kennung und sendet sie beim Verbinden. Weicht sie von der gespeicherten ab, zeigt der Client den Hinweis zum Serverneustart (FA-49).
 
 ## 4. Meilensteine

@@ -53,7 +53,7 @@ Verbindlich ist der Wortlaut in `/PRJ_StrategoWeb_V2/AGENTS.md`. Die Tabelle nen
 | FA-48 | Partie bei Verbindungsabbruch behalten, nach Wiederverbinden vollständige Sicht senden |
 | FA-49 | Fehlercodes ohne interne Details; Startkennung zum Erkennen eines Neustarts senden |
 | FA-50 | Abgelaufene Sitzungen und beendete Partien regelmäßig löschen |
-| FA-53 | Fehlercodes statt Texte senden, die deutschen Texte liegen im Client |
+| FA-53 | Fehlercodes und strukturierte Daten statt Texte senden, die Texte für Deutsch und Englisch liegen im Client; die Sprachauswahl wird nicht an den Server übertragen |
 | FA-55 | Gleichzeitige Partien begrenzen (Default 100, per Umgebungsvariable), darüber mit Fehlercode ablehnen |
 
 ## Meilensteine
